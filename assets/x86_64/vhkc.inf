@@ -1,0 +1,43 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Vendor%
+DriverVer=01/01/2025,1.0.0.0
+CatalogFile=vhkc.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Vendor%=Devices,NTamd64.10.0
+[Devices.NTamd64.10.0]
+%Name%=Install,ROOT\VHKC_DE592A8B
+[DestinationDirs]
+Files=12
+[SourceDisksNames]
+1=%Name%,,,
+[SourceDisksFiles]
+vhkc.sys=1
+[Install.NT]
+CopyFiles=Files
+[Files]
+vhkc.sys
+[Install.NT.HW]
+AddReg=Hardware
+[Hardware]
+HKR,,"LowerFilters",0x00010000,"vhf"
+HKR,,"Security",0,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+[Install.NT.Services]
+AddService=vhkc,0x00000002,Service
+[Service]
+DisplayName=%Name%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\vhkc.sys
+[Install.NT.Wdf]
+KmdfService=vhkc,Framework
+[Framework]
+KmdfLibraryVersion=1.15
+[Strings]
+Vendor="VHKC Project"
+Name="VHKC Virtual Keyboard Source"
